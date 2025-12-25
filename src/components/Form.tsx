@@ -8,6 +8,9 @@ const Form = () => {
 
     const handleClickSubmit = (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        if (!city) return;
+
+        console.log(city);
         dispatch(fetchWeather(city));
         setCity('');
     }
