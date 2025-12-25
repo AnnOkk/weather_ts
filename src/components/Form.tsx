@@ -1,14 +1,27 @@
 import {type FormEvent, useState} from "react";
 import {fetchWeather} from "../features/api/weatherActions.ts";
 import {useAppDispatch} from "../app/hooks.ts";
+import {setMessage} from "../features/message/messageSlice.ts";
 
 const Form = () => {
     const [city, setCity] = useState('');
     const dispatch = useAppDispatch();
 
-    const handleClickSubmit = (e: FormEvent<HTMLFormElement>) => {
+    const handleClickSubmit = async (e: FormEvent<HTMLFormElement>) => {
         e.preventDefault();
-        dispatch(fetchWeather(city));
+
+        if (!city.trim()) {
+            dispatch(setMessage('Please enter a city'))
+            return;
+        }
+
+        dispatch(setMessage(''));
+        try{
+            dispatch(fetchWeather(city));
+        }catch{
+            dispatch(setMessage('Enter correct city name'));
+        }
+
         setCity('');
     }
 
