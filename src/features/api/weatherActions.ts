@@ -14,7 +14,9 @@ export const weatherApi = createApi({
                 temp: data.main.temp,
                 pressure: data.main.pressure,
                 sunset: data.sys.sunset * 1000
-            })
+            }),
+            keepUnusedDataFor:10, // data is save for 10 sek
+
         })
     })
 })

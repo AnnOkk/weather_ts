@@ -3,7 +3,7 @@ import {useGetWeatherByCityQuery} from "../features/api/weatherActions.ts";
 
 const Weather = () => {
     const city = useAppSelector(state => state.city);
-    const {data: weather, error, isLoading} = useGetWeatherByCityQuery(city);
+    const {data: weather, error, isLoading} = useGetWeatherByCityQuery(city);  // refetchOnMountOrArgChange: 10, to hook to (city) !!!
 
     if (!city) {
         return <div className={'infoWeath'}>Enter city name</div>
